@@ -6,7 +6,8 @@
 framework for WordPress. Part of the [OxyWP](https://oxywp.com/) family, by
 Oxysoft.
 
-Product specification lives in `docs/`. This file is for whoever has to build it.
+Architecture, security model and test plan live in `docs/`. This file is for
+whoever has to build it.
 
 ## What this repository is
 
