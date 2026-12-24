@@ -10,8 +10,7 @@ Product specification lives in `docs/`. This file is for whoever has to build it
 
 ## What this repository is
 
-The **free** plugin, the one submitted to WordPress.org as `oxyarea`. OxyArea PRO
-is a separate repository and a separate package; nothing here is PRO code waiting
+The **free** plugin, `oxyarea`. OxyArea PRO is a separate repository and a separate package; nothing here is PRO code waiting
 for a licence key, and nothing here downloads or installs PRO.
 
 ## Requirements
@@ -192,7 +191,7 @@ through REST, AJAX, search, a feed, the sitemap or a static file URL.
 
 ## The test bed
 
-`https://test.44123.it/oxyarea`, on the Hestia server. A clean WordPress with no
+A clean WordPress on a test server, with no
 theme framework and no other plugins except `plugin-check`: a test bed exists to
 make it obvious which plugin caused what, and every extra plugin on it is a
 suspect. WP_DEBUG on, logging to file. The cast — alice, bob, carol — already
@@ -254,42 +253,5 @@ and recreates every table on each run. It needs a database of its own.
 
 ## Status
 
-Sprint A complete: bootstrap, container, schema migrations, capabilities,
-settings, activation/deactivation, uninstall, privacy text, access contracts.
-
-Sprint B complete: the access resolver, the audience model, the assignment
-repository, the role manager with its refusals, the capability catalogue and the
-Roles screen.
-
-Sprint C complete: frontend sign in, sign out, forgotten password, set a new
-password and profile, as five blocks and five shortcodes, with the open-redirect
-guard and the account-enumeration fixes behind them.
-
-Sprint D complete: the redirect engine. Rules by role for signing in, signing
-out, registering and resetting a password; a fallback per event; and an ordering
-that is total rather than usually right.
-
-Sprint E complete: dashboards. One template per role, built in the block editor,
-with placeholders, three blocks of our own, and a preview that answers "what does
-this role get" without signing in as anybody.
-
-Sprint F complete: content restriction. A page protected by role, refused when
-opened and absent from search, feeds, the REST API, the sitemap and neighbour
-links.
-
-Sprint G complete: the release candidate. Settings, export and import, a setup
-wizard, and 274 translatable strings in `languages/oxyarea.pot`.
-
-Verified on WordPress 7.0.3: the plugin activates without a single PHP notice,
-**Plugin Check reports no errors and one warning**, 225 unit tests pass, 49
-WordPress tests pass in the `integration` and `security` suites, the 109 checks
-in `tests/manual/smoke.php` pass inside a real installation, and the 70 checks in
-the five flow scripts pass over HTTP — including the release blockers asked as a
-stranger and then as each of two customers, and the forgotten-password flow from
-the email to signing in with the new password.
-
-**Read [`docs/SUBMISSION_READINESS.md`](docs/SUBMISSION_READINESS.md) before
-submitting.** One thing is outstanding and it is not code: the Name Lock
-checklist has a manual trademark similarity step nobody has done.
-
-PRO begins only after that, as the master prompt requires.
+The free plugin is feature-complete. What changed, and when, is in
+[`CHANGELOG.md`](CHANGELOG.md).

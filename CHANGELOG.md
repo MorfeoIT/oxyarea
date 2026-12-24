@@ -249,7 +249,7 @@ All notable changes to OxyArea are recorded here. The format follows
 
 ### Verified on a real WordPress
 
-First run on WordPress 7.0.3, on the test bed at `test.44123.it/oxyarea`. The
+First run on WordPress 7.0.3, on the test bed. The
 plugin activates without a single PHP notice, creates its table, writes its
 settings and grants its capabilities. What the run found, and what changed:
 

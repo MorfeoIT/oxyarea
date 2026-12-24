@@ -2,8 +2,7 @@
 
 **Version:** 0.1.0
 **Assessed:** 12 August 2026
-**Assessed against:** WordPress 7.0.3, PHP 8.3.33, on the test bed at
-`test.44123.it/oxyarea`
+**Assessed against:** WordPress 7.0.3, PHP 8.3.33, on the test bed
 **Verdict:** the code is ready to submit. **One thing is not, and it is not
 code:** the manual trademark similarity check. See "Before submitting".
 
