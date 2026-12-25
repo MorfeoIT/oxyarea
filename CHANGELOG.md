@@ -6,6 +6,15 @@ All notable changes to OxyArea are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2]
+
+### Fixed
+
+- **The restriction box compared an array with `checked()`**, which compares
+  strings: a PHP warning on every edit of a restricted page, and both radio
+  buttons marked in the HTML. The browser kept the last one, so what was saved
+  was always right.
+
 ### Added
 
 - **Add-ons can take part in a blueprint** (extension API 1.5). An export gains

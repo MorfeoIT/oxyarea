@@ -110,7 +110,7 @@ final class RestrictionMetabox implements Registrable {
 
 		wp_nonce_field( self::NONCE, '_oxyarea_restriction_nonce' );
 
-		echo '<p><label><input type="radio" name="oxyarea_restrict" value="0"' . checked( array(), $chosen, false ) . ' /> '
+		echo '<p><label><input type="radio" name="oxyarea_restrict" value="0"' . checked( array() === $chosen, true, false ) . ' /> '
 			. esc_html__( 'Everybody — this page is public', 'oxyarea' ) . '</label></p>';
 
 		echo '<p><label><input type="radio" name="oxyarea_restrict" value="1"' . checked( array() !== $chosen, true, false ) . ' /> '
