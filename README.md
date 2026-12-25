@@ -6,6 +6,14 @@
 framework for WordPress. Part of the [OxyWP](https://oxywp.com/) family, by
 Oxysoft.
 
+![The private area a customer sees after signing in](.wordpress-org/screenshot-1.png)
+
+| Roles | Redirects |
+|---|---|
+| ![Roles: who holds them and what they may do](.wordpress-org/screenshot-3.png) | ![Where each role lands after signing in, and which rule decided it](.wordpress-org/screenshot-4.png) |
+
+Installable zip: [Releases](https://github.com/MorfeoIT/oxyarea/releases/latest). WordPress 6.5+, PHP 8.1+.
+
 Architecture, security model and test plan live in `docs/`. This file is for
 whoever has to build it.
 
