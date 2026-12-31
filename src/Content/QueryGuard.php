@@ -148,6 +148,10 @@ final class QueryGuard implements Registrable {
 			? $args['post__not_in']
 			: array();
 
+		// The sitemap filter only hands over query arguments, so excluding ids is
+		// the one way to keep restricted content out of it. The list is the
+		// site's restricted posts, not something that grows with traffic.
+		// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- See above.
 		$args['post__not_in'] = array_values(
 			array_unique( array_merge( $excluded, $this->restrictions->ids() ) )
 		);
