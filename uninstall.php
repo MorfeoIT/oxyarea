@@ -53,6 +53,10 @@ function oxyarea_uninstall_site( $wpdb ): void {
 		delete_option( $option );
 	}
 
+	// What the update check remembers of the product site's last answer. It
+	// expires by itself; it is removed here so that nothing of the plugin is left.
+	delete_transient( 'oxyarea_self_update' );
+
 	// The capabilities, from every role that has them. Roles the site created
 	// with OxyArea are left alone: they may hold users and other capabilities,
 	// and deleting a role out from under its users is not a cleanup.
