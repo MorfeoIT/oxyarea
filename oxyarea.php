@@ -2,8 +2,9 @@
 /**
  * Plugin Name:       OxyArea – Private Client Area & User Portal
  * Plugin URI:        https://oxywp.com/oxyarea/
+ * Update URI:        https://oxywp.com/plugins/oxyarea/
  * Description:       Build a complete private client area in WordPress: frontend login, roles, role dashboards, post-login redirects and content restriction, without assembling five plugins.
- * Version:           0.1.2
+ * Version:           0.1.3
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Oxysoft
@@ -25,7 +26,17 @@ use OxyArea\Infrastructure\Deactivator;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION     = '0.1.2';
+// Updates come from the product site, because this plugin is not in the
+// WordPress.org directory. The file is left out of a build made for the
+// directory, where updating from anywhere else is not allowed. It is loaded
+// before everything else and whatever the requirements below say: a site
+// this version cannot run on is exactly the one that needs the next.
+if ( is_readable( __DIR__ . '/self-update.php' ) ) {
+	require_once __DIR__ . '/self-update.php';
+	SelfUpdate\register();
+}
+
+const VERSION     = '0.1.3';
 const PLUGIN_FILE = __FILE__;
 const MIN_PHP     = '8.1';
 const MIN_WP      = '6.5';
@@ -134,9 +145,9 @@ function requirements_notice(): void {
 /**
  * Boot the plugin.
  *
- * No load_plugin_textdomain() call: WordPress has loaded translations for
- * directory-hosted plugins by itself since 4.6, and since 6.7 calling it this
- * early is what produces the "loaded too early" notice.
+ * Translations are not asked for here: this runs on `plugins_loaded`, and since
+ * 6.7 asking that early is what produces the "loaded too early" notice. They
+ * are loaded by load_translations(), on `init`.
  *
  * @return void
  */
@@ -150,6 +161,26 @@ function bootstrap(): void {
 	( new Plugin() )->boot();
 }
 add_action( 'plugins_loaded', __NAMESPACE__ . '\\bootstrap' );
+
+/**
+ * Load the translations shipped inside the plugin.
+ *
+ * WordPress has loaded translations by itself since 4.6, but only the ones it
+ * downloads from the directory. The `languages` folder a plugin carries with it
+ * is found automatically from 6.7 only: on 6.5 and 6.6, which this plugin
+ * supports, nobody opens the bundled file and the plugin stays in English
+ * without a word of complaint.
+ *
+ * On `init`, and before anything registers there with translated labels:
+ * asking earlier is what produces the "loaded too early" notice since 6.7.
+ *
+ * @return void
+ */
+function load_translations(): void {
+	// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Needed below WordPress 6.7 for the files in the package; see above.
+	load_plugin_textdomain( 'oxyarea', false, dirname( plugin_basename( PLUGIN_FILE ) ) . '/languages' );
+}
+add_action( 'init', __NAMESPACE__ . '\\load_translations', -1 );
 
 register_activation_hook( __FILE__, array( Activator::class, 'activate' ) );
 

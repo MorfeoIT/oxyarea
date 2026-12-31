@@ -6,6 +6,18 @@ All notable changes to OxyArea are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3]
+
+### Added
+
+- **`self-update.php`: updates from oxywp.com.** The `Update URI` header hands the question to `update_plugins_oxywp.com`, and takes the plugin out of what WordPress asks WordPress.org. The file is generated from the family template (sito-oxysoft, `strumenti/aggiornatore-plugin/`): edit the template, never the copy. A build for the directory leaves the file and the header out.
+
+### Changed
+
+- **`load_plugin_textdomain()` on `init`.** Needed below WordPress 6.7 for the language files shipped in the package: on 6.5 and 6.6 the plugin stayed in English.
+- The readme no longer says the plugin contacts no server: it asks oxywp.com whether a newer version exists, and says so under "External services".
+- Tested up to WordPress 7.2.
+
 ## [0.1.2]
 
 ### Fixed

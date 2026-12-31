@@ -155,7 +155,7 @@ jobs:
       - name: And everything users need must be
         run: |
           status=0
-          for required in oxyarea.php readme.txt uninstall.php LICENSE src templates assets languages; do
+          for required in oxyarea.php self-update.php readme.txt uninstall.php LICENSE src templates assets languages; do
             if [ ! -e "build/oxyarea/${required}" ]; then
               echo "::error::${required} is missing from the package."
               status=1

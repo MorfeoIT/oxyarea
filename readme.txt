@@ -2,9 +2,9 @@
 Contributors: oxysoft
 Tags: client portal, private area, user dashboard, login redirect, content restriction
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,7 +74,7 @@ integration exists in PRO and is optional there too.
 
 = Does it phone home? =
 
-No. The free plugin contacts no external service and sends no telemetry.
+No. The plugin sends nothing about your site, your users or what they do: there is no telemetry. The one request it makes is to oxywp.com, to ask whether a newer version exists — see "External services" below, which also says how to switch it off.
 
 = What happens to my data if I delete the plugin? =
 
@@ -91,7 +91,22 @@ the plugin off removes nothing at all.
 6. The preview: what a role gets, without signing in as anybody.
 7. Settings. Five of them, and the only one that can lose work says so plainly.
 
+== External services ==
+
+This plugin is not in the WordPress.org directory, so it asks the site it is distributed from, oxywp.com, whether a newer version exists.
+
+* What is requested: one small file, https://oxywp.com/downloads/oxyarea.json, when WordPress checks for updates (about twice a day) and when you open the Updates screen. When you choose to update, the new package is downloaded from the same site and compared with its published checksum before it is installed.
+* What is sent: the plugin's name and version, in the User-Agent of the request. Nothing about your site: no address, no email, no usage data. As with any request, the server sees the IP address it comes from.
+* How to switch it off: add `define( 'OXYWP_DISABLE_UPDATE_CHECKS', true );` to wp-config.php. The plugin then asks nothing at all, and new versions are installed by hand.
+
+oxywp.com is run by Oxysoft. Privacy policy: https://oxywp.com/privacy.html
+
 == Changelog ==
+
+= 0.1.3 =
+* Updates arrive on their own. This plugin is not in the WordPress.org directory, so until now a site was never told that a new version existed: from this one on WordPress shows it on the Plugins screen like any other update, and the package is checked against its published checksum before it is installed. "External services" below says exactly what is asked and how to switch it off.
+* The Italian translation is loaded on WordPress 6.5 and 6.6 as well: there the plugin stayed in English, because those versions do not look inside a plugin for its language files.
+* Tested with WordPress 7.2.
 
 = 0.1.2 =
 * Editing a restricted page no longer leaves a warning in the log, and only one of the two choices in the box is marked.
@@ -113,5 +128,5 @@ the plugin off removes nothing at all.
 * Export and import the whole configuration as one file, adding rather than replacing.
 * A setup wizard that builds a sign-in page, a dashboard and a restricted page.
 * Nothing is deleted on deactivation, and nothing on uninstall unless you switch it on first.
-* No telemetry: the plugin contacts no server of ours, ever.
+* No telemetry: the plugin sends nothing about the site to any server of ours.
 * Italian translation included.
